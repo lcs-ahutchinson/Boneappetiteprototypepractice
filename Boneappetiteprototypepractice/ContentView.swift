@@ -7,18 +7,74 @@
 
 import SwiftUI
 
-struct ContentView: View {
+struct FeedingView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        
+        NavigationStack{
+            
+            
+          
+            VStack{
+                //tabs
+                Spacer()
+              
+                List {
+                    
+                    plannedFeedings(time: "7 AM", frequency: "Daily", type: "Kibble", amount: "2 scoops")
+                    
+                    plannedFeedings(time: "11 AM", frequency: "Daily", type: "Kibble", amount: "2 scoops")
+                    
+                    plannedFeedings(time: "3 PM", frequency: "Daily", type: "Kibble", amount: "2 scoops")
+                    
+                    plannedFeedings(time: "7PM", frequency: "Daily", type: "Kibble", amount: "2 scoops")
+                    
+                    plannedFeedings(time: "August", frequency: "Annually", type: "Puppucino", amount: "1 Cup")
+                    
+                    
+                    
+                }
+                
+                    
+                   
+                    
+                    
+                }
+            .navigationTitle("Piper")
+            }
+            
+
         }
-        .padding()
+        
     }
-}
+
 
 #Preview {
-    ContentView()
+    FeedingView()
+}
+
+struct plannedFeedings: View{
+    
+    let time: String
+    let frequency: String
+    let type: String
+    let amount: String
+    
+    var body: some View{
+        HStack{
+            VStack {
+                Text(time).fontWeight(.bold)
+                Text(frequency)
+            }.padding()
+            Spacer()
+            VStack {
+                Text(type).fontWeight(.bold)
+                Text(amount)
+            }
+            
+            .padding()
+            
+            
+        }
+        
+    }
 }

@@ -11,7 +11,7 @@ import SwiftUI
 struct BoneappetiteprototypepracticeApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            FeedingView()
         }
     }
 }
